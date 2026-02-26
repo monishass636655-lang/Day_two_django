@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Word Counter App</title>
+</head>
+<body style="font-family: Arial; text-align: center; margin-top: 50px;">
+
+    <h1>Word Counter App</h1>
+
+{% if show_result %}
+    <h2>Results:</h2>
+    <p><b>Words:</b> {{ word }}</p>
+    <p><b>Characters:</b> {{ char }}</p>
+    <p><b>Sentences:</b> {{ sentence }}</p>
+{% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+        <textarea name="texttocount" rows="8" cols="50" placeholder="Enter text here">{{ text }}</textarea>
+        <br><br>
+        <button type="submit">Count Words</button>
+    </form>
+
+</body>
+</html>
